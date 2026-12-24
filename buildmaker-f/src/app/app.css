@@ -15,6 +15,25 @@ main {
     background-color: #252f35;
 
 }
-h1 {
+.equipment-title {
     font-family: "MS UI Gothic", sans-serif;
+}
+
+.equipment-header {
+    border-bottom: 1px solid #45525a;
+    padding-bottom: 12px;
+}
+
+.equipment-content {
+    padding-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.equipment-slot {
+    border: 1px solid #45525a;
+    padding: 8px;
+    width: 120px;
+    min-height: 80px;
 }
