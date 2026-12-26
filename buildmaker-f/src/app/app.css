@@ -5,16 +5,17 @@ main {
     padding: 32px 16px;
     box-sizing: border-box;
 }
+
 .equipment-panel {
     width: 100%;
-    max-width: 700px;
+    max-width: 750px;
     min-height: 300px;
     padding: 24px;
     box-sizing: border-box;
     color: rgb(175, 187, 189);
     background-color: #252f35;
-
 }
+
 .equipment-title {
     font-family: "MS UI Gothic", sans-serif;
 }
@@ -26,14 +27,92 @@ main {
 
 .equipment-content {
     padding-top: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    display: grid;
+    grid-template-columns: repeat(5, 135px);
+    grid-template-rows: 120px 126px 54px 60px;
+    gap: 6px;
+    justify-content: center;
 }
 
 .equipment-slot {
     border: 1px solid #45525a;
     padding: 8px;
-    width: 120px;
-    min-height: 80px;
+    width: 135px;
+    min-height: 120px;
+    box-sizing: border-box;
+}
+
+.weapon-primary {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+    height: 252px;
+    transform: translateX(68px);
+}
+
+.weapon-secondary {
+    grid-row: 1 / span 2;
+    grid-column: 5;
+    height: 252px;
+    transform: translateX(-68px);
+}
+
+.helmet {
+    grid-column: 3;
+    grid-row: 1;
+    height: 120px;
+    align-self: start;
+}
+
+.body-armour {
+    grid-column: 3;
+    grid-row: 2 / span 2;
+    height: 186px;
+}
+
+.first-ring {
+    justify-self: end;
+    align-self: end;
+    grid-column: 2;
+    grid-row: 2;
+    width: 67.5px;
+    height: 60px;
+    min-height: 40px;
+}
+
+.second-ring {
+  align-self: end;
+  grid-column: 4;
+  grid-row: 2;
+  height: 60px;
+  width: 67.5px;
+  min-height: 40px;
+}
+
+.amulet {
+    grid-column: 4;
+    grid-row: 2;
+    align-self: start;
+    height: 60px;
+    width: 67.5px;
+    min-height: 40px;
+}
+
+.boots  {
+    grid-column: 4;
+    grid-row: 3 / span 2;
+    align-self: end;
+}
+
+.gloves {
+    grid-column: 2;
+    grid-row: 3 / span 2;
+    align-self: end;
+}
+
+.belt {
+    grid-column: 3;
+    grid-row: 4;
+    height: 60px;
+    min-height: 40px;
+    align-self: end;
 }
