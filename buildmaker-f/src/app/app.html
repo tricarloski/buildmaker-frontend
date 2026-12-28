@@ -9,7 +9,27 @@
       <div class="equipment-slot helmet">Casco</div>
       <div class="equipment-slot weapon-secondary">Arma secundaria</div>
       <div class="equipment-slot body-armour">Pechera</div>
-      <div class="equipment-slot boots">Botas</div>
+      <div class="boots-search">
+        <input
+          type="search"
+          list="boots-list"
+          placeholder="Choose boots"
+          [value]="bootSearch()"
+          (input)="onBootSearchChange($event)"
+        >
+
+        <datalist id="boots-list">
+          @for (boot of boots(); track boot.id) {
+            <option [value]="boot.name"></option>
+          }
+        </datalist>
+      </div>
+      <div class="equipment-slot boots">
+        @if (selectedBootItem(); as boot) {
+        <img [src]="boot.imageUrl" [alt]="boot.name">
+        }
+      </div>
+
       <div class="equipment-slot gloves">Guantes</div>
       <div class="equipment-slot first-ring">Ring 1</div>
       <div class="equipment-slot second-ring">Ring 2</div>
