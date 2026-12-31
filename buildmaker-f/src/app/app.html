@@ -5,22 +5,111 @@
     </header>
 
     <div class="equipment-content">
-      <div class="equipment-slot weapon-primary">Arma principal</div>
-      <div class="equipment-slot helmet">Casco</div>
-      <div class="equipment-slot weapon-secondary">Arma secundaria</div>
-      <div class="equipment-slot body-armour">Pechera</div>
+
+      <div class="weapon-area primary-weapon-area">
+        <div class="weapon-search">
+          <input type="search" list="primary-weapons-list" placeholder="Choose main weapon"
+            [value]="primaryWeaponSearch()" (input)="onPrimaryWeaponSearchChange($event)">
+
+          <datalist id="primary-weapons-list">
+            @for (weapon of weapons(); track weapon.id) {
+            <option [value]="weapon.name"></option>
+            }
+          </datalist>
+        </div>
+
+        <div class="equipment-slot weapon-primary">
+          @if (selectedPrimaryWeaponItem(); as weapon) {
+          <img [src]="weapon.imageUrl" [alt]="weapon.name">
+          }
+        </div>
+      </div>
+
+
+
+
+      <div class="weapon-area secondary-weapon-area">
+        @if (isPrimaryWeaponTwoHanded()) {
+        <div class="weapon-search weapon-locked">Two-handed</div>
+
+        @if (selectedPrimaryWeaponItem(); as weapon) {
+        <div class="equipment-slot weapon-secondary">
+          <img class="two-handed-preview" [src]="weapon.imageUrl" [alt]="weapon.name">
+        </div>
+        }
+        } @else {
+        <div class="weapon-search">
+          <input type="search" list="secondary-weapons-list" placeholder="Choose secondary"
+            [value]="secondaryWeaponSearch()" (input)="onSecondaryWeaponSearchChange($event)">
+
+          <datalist id="secondary-weapons-list">
+            @for (weapon of weapons(); track weapon.id) {
+            @if (!weapon.twoHanded) {
+            <option [value]="weapon.name"></option>
+            }
+            }
+          </datalist>
+        </div>
+
+        <div class="equipment-slot weapon-secondary">
+          @if (selectedSecondaryWeaponItem(); as weapon) {
+          <img [src]="weapon.imageUrl" [alt]="weapon.name">
+          }
+        </div>
+        }
+      </div>
+
+
+
+
+      <div class="helmet-area">
+        <div class="helmet-search">
+          <input type="search" list="helmets-list" placeholder="Choose helmet" [value]="helmetSearch()"
+            (input)="onHelmetSearchChange($event)">
+
+          <datalist id="helmets-list">
+            @for (helmet of helmets(); track helmet.id) {
+            <option [value]="helmet.name"></option>
+            }
+          </datalist>
+        </div>
+        <div class="equipment-slot helmet-slot">
+          @if (selectedHelmetItem(); as helmet) {
+          <img [src]="helmet.imageUrl" [alt]="helmet.name">
+          }
+        </div>
+      </div>
+
+
+
+
+      <div class="body-armour-area">
+        <div class="body-armour-search">
+          <input type="search" list="body-armours-list" placeholder="Choose armour" [value]="bodyArmourSearch()"
+            (input)="onBodyArmourSearchChange($event)">
+        </div>
+        <div class="equipment-slot body-armour-slot">
+          @if (selectedBodyArmourItem(); as bodyArmour) {
+          <img [src]="bodyArmour.imageUrl" [alt]="bodyArmour.name">
+          }
+        </div>
+      </div>
+      <datalist id="body-armours-list">
+        @for (bodyArmour of bodyArmours(); track bodyArmour.id) {
+        <option [value]="bodyArmour.name"></option>
+        }
+      </datalist>
+
+
+
+
       <div class="boots-search">
-        <input
-          type="search"
-          list="boots-list"
-          placeholder="Choose boots"
-          [value]="bootSearch()"
-          (input)="onBootSearchChange($event)"
-        >
+        <input type="search" list="boots-list" placeholder="Choose boots" [value]="bootSearch()"
+          (input)="onBootSearchChange($event)">
 
         <datalist id="boots-list">
           @for (boot of boots(); track boot.id) {
-            <option [value]="boot.name"></option>
+          <option [value]="boot.name"></option>
           }
         </datalist>
       </div>
@@ -30,11 +119,105 @@
         }
       </div>
 
-      <div class="equipment-slot gloves">Guantes</div>
-      <div class="equipment-slot first-ring">Ring 1</div>
-      <div class="equipment-slot second-ring">Ring 2</div>
-      <div class="equipment-slot amulet">Amuleto</div>
-      <div class="equipment-slot belt">Cinturón</div>
+
+
+
+      <div class="gloves-search">
+        <input type="search" list="gloves-list" placeholder="Choose gloves" [value]="gloveSearch()"
+          (input)="onGloveSearchChange($event)">
+
+        <datalist id="gloves-list">
+          @for (glove of gloves(); track glove.id) {
+          <option [value]="glove.name">
+          </option>
+          }
+        </datalist>
+      </div>
+      <div class="equipment-slot gloves">
+        @if (selectedGloveItem(); as glove) {
+        <img [src]="glove.imageUrl" [alt]="glove.name">
+        }
+      </div>
+
+
+
+
+      <div class="ring-area first-ring-area">
+        <div class="ring-search">
+          <input type="search" list="rings-list" placeholder="Ring 1" [value]="ring1Search()"
+            (input)="onRing1SearchChange($event)">
+        </div>
+
+        <div class="equipment-slot first-ring ring-slot">
+          @if (selectedRing1Item(); as ring) {
+          <img [src]="ring.imageUrl" [alt]="ring.name">
+          }
+        </div>
+      </div>
+
+
+
+
+      <div class="ring-area second-ring-area">
+        <div class="ring-search">
+          <input type="search" list="rings-list" placeholder="Ring 2" [value]="ring2Search()"
+            (input)="onRing2SearchChange($event)">
+        </div>
+
+        <div class="equipment-slot second-ring ring-slot">
+          @if (selectedRing2Item(); as ring) {
+          <img [src]="ring.imageUrl" [alt]="ring.name">
+          }
+        </div>
+      </div>
+      <datalist id="rings-list">
+        @for (ring of rings(); track ring.id) {
+        <option [value]="ring.name"></option>
+        }
+      </datalist>
+
+
+
+
+      <div class="amulet-area">
+        <div class="amulet-search">
+          <input type="search" list="amulets-list" placeholder="Amulet" [value]="amuletSearch()"
+            (input)="onAmuletSearchChange($event)">
+        </div>
+
+        <div class="equipment-slot amulet-slot">
+          @if (selectedAmuletItem(); as amulet) {
+          <img [src]="amulet.imageUrl" [alt]="amulet.name">
+          }
+        </div>
+      </div>
+      <datalist id="amulets-list">
+        @for (amulet of amulets(); track amulet.id) {
+        <option [value]="amulet.name"></option>
+        }
+      </datalist>
+
+
+
+      
+      <div class="belt-area">
+        <div class="belt-search">
+          <input type="search" list="belts-list" placeholder="Choose belt" [value]="beltSearch()"
+            (input)="onBeltSearchChange($event)">
+
+          <datalist id="belts-list">
+            @for (belt of belts(); track belt.id) {
+            <option [value]="belt.name"></option>
+            }
+          </datalist>
+        </div>
+
+        <div class="equipment-slot belt">
+          @if (selectedBeltItem(); as belt) {
+          <img [src]="belt.imageUrl" [alt]="belt.name">
+          }
+        </div>
+      </div>
     </div>
   </section>
 </main>

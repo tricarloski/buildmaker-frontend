@@ -29,7 +29,7 @@ main {
     padding-top: 16px;
     display: grid;
     grid-template-columns: repeat(5, 135px);
-    grid-template-rows: 120px 126px 30px 84px 30px;
+    grid-template-rows: 145px 176px 54px 84px 30px;
     gap: 6px;
     justify-content: center;
 }
@@ -42,60 +42,323 @@ main {
     box-sizing: border-box;
 }
 
-.weapon-primary {
-    grid-row: 1 / span 2;
+.weapon-area {
+    width: 135px;
+    height: 327px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.primary-weapon-area {
     grid-column: 1;
-    height: 252px;
+    grid-row: 1 / span 2;
+    align-self: start;
     transform: translateX(68px);
 }
 
-.weapon-secondary {
-    grid-row: 1 / span 2;
+.secondary-weapon-area {
     grid-column: 5;
-    height: 252px;
+    grid-row: 1 / span 2;
+    align-self: start;
     transform: translateX(-68px);
 }
 
-.helmet {
+.weapon-search {
+    height: 25px;
+    padding: 0;
+    border: 1px solid #45525a;
+    border-bottom: 0;
+    box-sizing: border-box;
+    background-color: #182129;
+
+    & input {
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        padding: 2px 4px;
+        box-sizing: border-box;
+        display: block;
+        color: inherit;
+        background-color: transparent;
+        border: 0;
+        cursor: text;
+    }
+
+    & input:focus-visible {
+        outline: 2px solid #55a89b;
+        outline-offset: -2px;
+    }
+}
+
+.weapon-locked {
+    display: flex;
+    align-items: center;
+    padding: 2px 4px;
+    box-sizing: border-box;
+    color: inherit;
+    font-size: 12px;
+}
+
+.weapon-primary,
+.weapon-secondary {
+    width: 100%;
+    height: 302px;
+    min-height: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    & img {
+        display: block;
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        object-fit: contain;
+    }
+}
+
+.two-handed-preview {
+    opacity: 0.35;
+}
+
+.helmet-area {
     grid-column: 3;
     grid-row: 1;
-    height: 120px;
     align-self: start;
+    width: 100%;
+    height: 145px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
 }
 
-.body-armour {
+.helmet-search {
+    height: 25px;
+    padding: 0;
+    border: 1px solid #45525a;
+    border-bottom: 0;
+    box-sizing: border-box;
+    background-color: #182129;
+
+    & input {
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        padding: 2px 4px;
+        box-sizing: border-box;
+        display: block;
+        color: inherit;
+        background-color: transparent;
+        border: 0;
+        cursor: text;
+    }
+
+    & input:focus-visible {
+        outline: 2px solid #55a89b;
+        outline-offset: -2px;
+    }
+}
+
+.helmet-slot {
+    width: 100%;
+    height: 120px;
+    min-height: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    & img {
+        display: block;
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        object-fit: contain;
+    }
+}
+
+.body-armour-area {
     grid-column: 3;
     grid-row: 2 / span 2;
-    height: 186px;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    height: 236px;
 }
 
-.first-ring {
-    justify-self: end;
-    align-self: end;
+.body-armour-search {
+    height: 25px;
+    padding: 0;
+    border: 1px solid #45525a;
+    border-bottom: 0;
+    box-sizing: border-box;
+    background-color: #182129;
+
+    & input {
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        padding: 2px 4px;
+        box-sizing: border-box;
+        display: block;
+        color: inherit;
+        background-color: transparent;
+        border: 0;
+        cursor: text;
+    }
+
+    & input:focus-visible {
+        outline: 2px solid #55a89b;
+        outline-offset: -2px;
+    }
+}
+
+.body-armour-slot {
+    width: 100%;
+    height: 211px;
+    min-height: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    & img {
+        display: block;
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        object-fit: contain;
+    }
+}
+
+.ring-area {
+    width: 67.5px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.first-ring-area {
     grid-column: 2;
     grid-row: 2;
-    width: 67.5px;
+    justify-self: end;
+    align-self: end;
+}
+
+.second-ring-area {
+    grid-column: 4;
+    grid-row: 2;
+    align-self: end;
+}
+
+.ring-search {
+    height: 25px;
+    padding: 0;
+    border: 1px solid #45525a;
+    border-bottom: 0;
+    box-sizing: border-box;
+    background-color: #182129;
+
+    & input {
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        padding: 2px 3px;
+        box-sizing: border-box;
+        display: block;
+        color: inherit;
+        background-color: transparent;
+        border: 0;
+        cursor: text;
+        font-size: 12px;
+    }
+
+    & input:focus-visible {
+        outline: 2px solid #55a89b;
+        outline-offset: -2px;
+    }
+}
+
+.ring-slot {
+    width: 100%;
     height: 60px;
     min-height: 40px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    & img {
+        display: block;
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        object-fit: contain;
+    }
 }
 
-.second-ring {
-  align-self: end;
-  grid-column: 4;
-  grid-row: 2;
-  height: 60px;
-  width: 67.5px;
-  min-height: 40px;
+.amulet-area {
+    display: contents;
 }
 
-.amulet {
+.amulet-search {
+    grid-column: 4;
+    grid-row: 1;
+    align-self: end;
+    width: 67.5px;
+    height: 25px;
+    padding: 0;
+    border: 1px solid #45525a;
+    border-bottom: 0;
+    box-sizing: border-box;
+    background-color: #182129;
+    transform: translateY(31px);
+
+    & input {
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        padding: 2px 3px;
+        box-sizing: border-box;
+        display: block;
+        color: inherit;
+        background-color: transparent;
+        border: 0;
+        cursor: text;
+        font-size: 12px;
+    }
+
+    & input:focus-visible {
+        outline: 2px solid #55a89b;
+        outline-offset: -2px;
+    }
+}
+
+.amulet-slot {
     grid-column: 4;
     grid-row: 2;
     align-self: start;
-    height: 60px;
     width: 67.5px;
+    height: 60px;
     min-height: 40px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateY(25px);
+
+    & img {
+        display: block;
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        object-fit: contain;
+    }
 }
+
 .boots-search {
     grid-column: 4;
     grid-row: 3;
@@ -105,7 +368,8 @@ main {
     border: 1px solid #45525a;
     box-sizing: border-box;
     background-color: #182129;
-    transition: background-color 0.15s ease, border-color 015s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    border-bottom: 0;
 
     & option {
         color: rgb(175, 187, 189);
@@ -139,7 +403,8 @@ main {
         outline: 2px solid #55a89b
     }
 }
-.boots  {
+
+.boots {
     grid-column: 4;
     grid-row: 4 / span 2;
     align-self: end;
@@ -147,80 +412,282 @@ main {
     flex-direction: column;
     gap: 4px;
     height: 100%;
-    transform: translateY(-11px);
+    transform: translateY(-35px);
 
     & img {
         display: block;
-        width:100%;
+        width: 100%;
         flex: 1;
         min-height: 0;
         object-fit: contain;
     }
 }
 
+.gloves-search {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: start;
+    height: 25px;
+    padding: 0;
+    border: 1px solid #45525a;
+    box-sizing: border-box;
+    background-color: #182129;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    border-bottom: 0;
+
+    & input {
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+        display: block;
+        color: inherit;
+        background-color: transparent;
+        border: 0;
+        cursor: text;
+
+    }
+
+    &:hover {
+        color: #fff;
+        background-color: #2b3941;
+        border-color: #55a89b;
+    }
+
+    & input:focus-visible {
+        outline: 2px solid #55a89b;
+    }
+}
+
 .gloves {
     grid-column: 2;
-    grid-row: 3 / span 2;
+    grid-row: 4 / span 2;
     align-self: end;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: 100%;
+    transform: translateY(-35px);
+
+    & img {
+        display: block;
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        object-fit: contain;
+    }
+}
+
+.belt-area {
+    grid-column: 3;
+    grid-row: 4;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: 89px;
+}
+
+.belt-search {
+    height: 25px;
+    padding: 0;
+    border: 1px solid #45525a;
+    box-sizing: border-box;
+    background-color: #182129;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    border-bottom: 0;
+
+    & input {
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+        display: block;
+        color: inherit;
+        background-color: transparent;
+        border: 0;
+        cursor: text;
+    }
+
+    &:hover {
+        color: #fff;
+        background-color: #2b3941;
+        border-color: #55a89b;
+    }
+
+    & input:focus-visible {
+        outline: 2px solid #55a89b;
+    }
 }
 
 .belt {
-    grid-column: 3;
-    grid-row: 4;
+    width: 100%;
     height: 60px;
     min-height: 40px;
-    align-self: end;
+    transform: translateY(-4px);
+    display: flex;
+    flex-direction: column;
+
+    & img {
+        display: block;
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        object-fit: contain;
+    }
 }
 
 @media (max-width: 500px) {
     .equipment-content {
         grid-template-columns: repeat(5, 57px);
-        grid-template-rows: 51px 55px 23px 25px 23px;
+        grid-template-rows: 64px 81px 23px 25px 23px;
         gap: 3px;
     }
+
     .equipment-slot {
         width: 57px;
         min-height: 51px;
         padding: 4px;
     }
-    .weapon-primary {
-        height: 109px;
+
+    .weapon-area {
+        width: 57px;
+        height: 148px;
+    }
+
+    .primary-weapon-area {
         transform: translateX(28px);
     }
-    .weapon-secondary {
-        height:109px;
-        transform:translateX(-28px);
+
+    .secondary-weapon-area {
+        transform: translateX(-28px);
     }
-    .helmet {
+
+    .weapon-search {
+        height: 13px;
+
+        & input {
+            padding: 1px 2px;
+            font-size: 8px;
+        }
+    }
+
+    .weapon-locked {
+        padding: 1px 2px;
+        font-size: 7px;
+    }
+
+    .weapon-primary,
+    .weapon-secondary {
+        width: 100%;
+        height: 135px;
+        min-height: 0;
+        padding: 0;
+    }
+
+    .helmet-area {
+        height: 64px;
+    }
+
+    .helmet-search {
+        height: 13px;
+
+        & input {
+            padding: 1px 2px;
+            font-size: 8px;
+        }
+    }
+
+    .helmet-slot {
         height: 51px;
     }
-    .body-armour {
-        height: 81px;
+
+    .body-armour-area {
+        height: 107px;
     }
-    .first-ring {
+
+    .body-armour-search {
+        height: 13px;
+
+        & input {
+            padding: 1px 2px;
+            font-size: 8px;
+        }
+    }
+
+    .body-armour-slot {
+        height: 94px;
+    }
+
+    .ring-area {
+        width: 29px;
+    }
+
+
+    .ring-search {
+        height: 13px;
+
+        & input {
+            padding: 1px 2px;
+            font-size: 8px;
+        }
+    }
+
+    .ring-slot {
+        width: 100%;
+        height: 26px;
+        min-height: 26px;
+        padding: 0;
+    }
+
+
+    .amulet-search {
+        width: 29px;
+        height: 13px;
+        transform: translateY(3px);
+
+        & input {
+            padding: 1px 2px;
+            font-size: 8px;
+        }
+    }
+
+    .amulet-slot {
         width: 29px;
         height: 26px;
         min-height: 26px;
+        padding: 0;
     }
-    .second-ring {
-        width: 29px;
-        height: 26px;
-        min-height: 26px;
-    }
-    .amulet {
-        width: 29px;
-        height: 26px;
-        min-height: 26px;
-    }
+
     .belt {
         height: 25px;
         min-height: 25px;
+        transform: translateY(-3px);
     }
+
+    .belt-area {
+        height: 51px;
+        gap: 3px;
+    }
+
+    .belt-search {
+        height: 23px;
+        padding: 1px;
+    }
+
     .boots-search {
         height: 23px;
         padding: 1px;
     }
+
     .boots {
+        transform: translateY(-3px);
+    }
+
+    .gloves-search {
+        height: 23px;
+        padding: 1px;
+    }
+
+    .gloves {
         transform: translateY(-3px);
     }
 }
